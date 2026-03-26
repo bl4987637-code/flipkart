@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipkart - Online Shopping India | Best Deals & Offers</title>
+    <meta name="description" content="Shop online at Flipkart for electronics, mobiles, fashion, home appliances & more. Best prices, exclusive offers, and fast delivery across India.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="announcement-content">
+            <span>🎉</span>
+            <span>Big Savings Days! Up to 80% Off on Electronics & Fashion</span>
+            <span class="announcement-timer" id="announcement-timer"></span>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="header" id="header">
+        <div class="header-container">
+            <!-- Logo -->
+            <a href="#" class="logo" id="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <rect width="40" height="40" rx="8" fill="url(#logo-gradient)"/>
+                        <path d="M12 10h4v20h-4zM20 10h4v12h6v4h-10z" fill="white"/>
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop stop-color="#2874F0"/>
+                                <stop offset="1" stop-color="#0D47A1"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">Flipkart</span>
+                    <span class="logo-tagline">Explore <span class="logo-plus">Plus</span> <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M5 0L6.12 3.88L10 5L6.12 6.12L5 10L3.88 6.12L0 5L3.88 3.88Z' fill='%23FFE500'/%3E%3C/svg%3E" alt="star"></span>
+                </div>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="search-container" id="search-container">
+                <div class="search-bar">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="M21 21l-4.35-4.35"/>
+                    </svg>
+                    <input type="text" class="search-input" id="search-input" placeholder="Search for Products, Brands and More" autocomplete="off">
+                    <button class="voice-search-btn" id="voice-search-btn" title="Voice Search">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm-1-9a1 1 0 012 0v6a1 1 0 01-2 0V5zm6 6a5 5 0 01-10 0H5a7 7 0 0014 0h-2zm-5 9a1 1 0 01-1-1v-2h2v2a1 1 0 01-1 1z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="search-suggestions" id="search-suggestions"></div>
+            </div>
+
+            <!-- Nav Actions -->
+            <nav class="nav-actions">
+                <button class="nav-btn login-btn" id="login-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span>Login</span>
+                </button>
+                <button class="nav-btn cart-btn" id="cart-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+                    </svg>
+                    <span>Cart</span>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+                <button class="nav-btn" id="wishlist-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                    </svg>
+                    <span>Wishlist</span>
+                </button>
+                <button class="nav-btn more-btn" id="more-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>
+                    </svg>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Categories Nav -->
+        <div class="categories-nav" id="categories-nav">
+            <div class="categories-container">
+                <button class="category-item" data-category="electronics">
+                    <div class="category-icon">📱</div>
+                    <span>Electronics</span>
+                </button>
+                <button class="category-item" data-category="tvs">
+                    <div class="category-icon">📺</div>
+                    <span>TVs & Appliances</span>
+                </button>
+                <button class="category-item" data-category="men">
+                    <div class="category-icon">👔</div>
+                    <span>Men</span>
+                </button>
+                <button class="category-item" data-category="women">
+                    <div class="category-icon">👗</div>
+                    <span>Women</span>
+                </button>
+                <button class="category-item" data-category="home">
+                    <div class="category-icon">🏠</div>
+                    <span>Home & Furniture</span>
+                </button>
+                <button class="category-item" data-category="sports">
+                    <div class="category-icon">⚽</div>
+                    <span>Sports</span>
+                </button>
+                <button class="category-item" data-category="beauty">
+                    <div class="category-icon">💄</div>
+                    <span>Beauty</span>
+                </button>
+                <button class="category-item" data-category="grocery">
+                    <div class="category-icon">🛒</div>
+                    <span>Grocery</span>
+                </button>
+                <button class="category-item" data-category="toys">
+                    <div class="category-icon">🧸</div>
+                    <span>Toys & Baby</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+        <div class="mobile-menu" id="mobile-menu">
+            <div class="mobile-menu-header">
+                <h3>Menu</h3>
+                <button class="mobile-menu-close" id="mobile-menu-close">✕</button>
+            </div>
+            <div class="mobile-menu-user">
+                <div class="avatar">G</div>
+                <div><strong>Guest User</strong><br><small>Welcome to Flipkart</small></div>
+            </div>
+            <div class="mobile-menu-links">
+                <a href="#">🏠 Home</a>
+                <a href="#">📦 My Orders</a>
+                <a href="#">❤️ Wishlist</a>
+                <a href="#">🎁 Rewards</a>
+                <a href="#">🎫 Gift Cards</a>
+                <a href="#">⚙️ Settings</a>
+                <a href="#">📞 Help Center</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Hero Banner Carousel -->
+        <section class="hero-carousel" id="hero-carousel">
+            <div class="carousel-track" id="carousel-track">
+                <div class="carousel-slide active">
+                    <div class="hero-banner banner-1">
+                        <div class="banner-content">
+                            <div class="banner-badge">🔥 TRENDING NOW</div>
+                            <h1>Big Billion Days</h1>
+                            <p>Up to 80% Off on Top Brands</p>
+                            <div class="banner-cta">
+                                <button class="cta-primary" id="hero-cta-1">Shop Now</button>
+                                <button class="cta-secondary">View All Deals</button>
+                            </div>
+                        </div>
+                        <img src="banner.png" alt="Big Billion Days Sale" class="banner-image">
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="hero-banner banner-2">
+                        <div class="banner-content">
+                            <div class="banner-badge">⚡ FLASH SALE</div>
+                            <h1>Smartphone Festival</h1>
+                            <p>Extra ₹5,000 Off on Exchange</p>
+                            <div class="banner-cta">
+                                <button class="cta-primary" id="hero-cta-2">Explore Phones</button>
+                                <button class="cta-secondary">Compare Models</button>
+                            </div>
+                        </div>
+                        <img src="product_phone.png" alt="Smartphone Festival" class="banner-image">
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="hero-banner banner-3">
+                        <div class="banner-content">
+                            <div class="banner-badge">💻 NEW LAUNCH</div>
+                            <h1>Laptop Grand Sale</h1>
+                            <p>Starting from ₹29,999 + No Cost EMI</p>
+                            <div class="banner-cta">
+                                <button class="cta-primary" id="hero-cta-3">Buy Laptops</button>
+                                <button class="cta-secondary">See Offers</button>
+                            </div>
+                        </div>
+                        <img src="product_laptop.png" alt="Laptop Grand Sale" class="banner-image">
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn carousel-prev" id="carousel-prev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="carousel-btn carousel-next" id="carousel-next">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <div class="carousel-dots" id="carousel-dots">
+                <button class="dot active" data-index="0"></button>
+                <button class="dot" data-index="1"></button>
+                <button class="dot" data-index="2"></button>
+            </div>
+        </section>
+
+        <!-- Deals Timer Strip -->
+        <section class="deals-timer-strip">
+            <div class="deals-timer-content">
+                <div class="deals-timer-left">
+                    <h2>⚡ Deals of the Day</h2>
+                    <div class="countdown" id="deals-countdown">
+                        <div class="countdown-item"><span class="countdown-num" id="hours">08</span><span class="countdown-label">Hours</span></div>
+                        <span class="countdown-sep">:</span>
+                        <div class="countdown-item"><span class="countdown-num" id="minutes">45</span><span class="countdown-label">Mins</span></div>
+                        <span class="countdown-sep">:</span>
+                        <div class="countdown-item"><span class="countdown-num" id="seconds">30</span><span class="countdown-label">Secs</span></div>
+                    </div>
+                </div>
+                <button class="view-all-btn" id="view-all-deals-btn">View All →</button>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products-section" id="products-section">
+            <div class="section-header">
+                <h2>Best Deals on Products</h2>
+                <div class="section-filters">
+                    <button class="filter-chip active" data-filter="all">All</button>
+                    <button class="filter-chip" data-filter="phones">Phones</button>
+                    <button class="filter-chip" data-filter="laptops">Laptops</button>
+                    <button class="filter-chip" data-filter="audio">Audio</button>
+                    <button class="filter-chip" data-filter="wearables">Wearables</button>
+                    <button class="filter-chip" data-filter="beauty">💄 Beauty</button>
+                </div>
+            </div>
+            <div class="products-grid" id="products-grid">
+                <!-- Products injected by JS -->
+            </div>
+        </section>
+
+        <!-- Top Offers Horizontal Scroll -->
+        <section class="top-offers-section">
+            <div class="section-header">
+                <h2>🏷️ Top Offers For You</h2>
+                <button class="view-all-btn" id="view-top-offers-btn">View All →</button>
+            </div>
+            <div class="offers-scroll" id="offers-scroll">
+                <div class="offer-card">
+                    <div class="offer-badge">Min 50% Off</div>
+                    <div class="offer-icon">👟</div>
+                    <h3>Sports Shoes</h3>
+                    <p>Top Brands</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">Up to 70% Off</div>
+                    <div class="offer-icon">👕</div>
+                    <h3>Men's Clothing</h3>
+                    <p>Trending Styles</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">From ₹299</div>
+                    <div class="offer-icon">💅</div>
+                    <h3>Beauty & Makeup</h3>
+                    <p>Premium Brands</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">Up to 60% Off</div>
+                    <div class="offer-icon">🏡</div>
+                    <h3>Home Decor</h3>
+                    <p>Modern Styles</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">Min 40% Off</div>
+                    <div class="offer-icon">🎧</div>
+                    <h3>Headphones</h3>
+                    <p>Best Sound</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">From ₹499</div>
+                    <div class="offer-icon">⌚</div>
+                    <h3>Watches</h3>
+                    <p>Iconic Brands</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-badge">Up to 80% Off</div>
+                    <div class="offer-icon">🎮</div>
+                    <h3>Gaming</h3>
+                    <p>Top Picks</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beauty Deals Section -->
+        <section class="beauty-section" id="beauty-section">
+            <div class="section-header">
+                <h2>💄 Beauty & Personal Care</h2>
+                <button class="view-all-btn" id="view-beauty-btn">View All →</button>
+            </div>
+            <div class="beauty-grid">
+                <div class="beauty-card beauty-card-featured">
+                    <div class="beauty-card-bg" style="background: linear-gradient(135deg, #FF6B6B, #EE5A24)"></div>
+                    <div class="beauty-card-content">
+                        <span class="beauty-label">🔥 BESTSELLER</span>
+                        <h3>Skincare Essentials</h3>
+                        <p>Serums, Moisturizers & More</p>
+                        <span class="beauty-price">Starting ₹299</span>
+                    </div>
+                </div>
+                <div class="beauty-card">
+                    <div class="beauty-card-bg" style="background: linear-gradient(135deg, #a18cd1, #fbc2eb)"></div>
+                    <div class="beauty-card-content">
+                        <span class="beauty-label">💋 TRENDING</span>
+                        <h3>Lipsticks & Makeup</h3>
+                        <p>Top Brands</p>
+                        <span class="beauty-price">Up to 50% Off</span>
+                    </div>
+                </div>
+                <div class="beauty-card">
+                    <div class="beauty-card-bg" style="background: linear-gradient(135deg, #667eea, #764ba2)"></div>
+                    <div class="beauty-card-content">
+                        <span class="beauty-label">☀️ MUST HAVE</span>
+                        <h3>Sunscreens SPF 50+</h3>
+                        <p>Dermat Recommended</p>
+                        <span class="beauty-price">From ₹349</span>
+                    </div>
+                </div>
+                <div class="beauty-card">
+                    <div class="beauty-card-bg" style="background: linear-gradient(135deg, #f093fb, #f5576c)"></div>
+                    <div class="beauty-card-content">
+                        <span class="beauty-label">✨ LUXURY</span>
+                        <h3>Premium Fragrances</h3>
+                        <p>International Brands</p>
+                        <span class="beauty-price">Min 30% Off</span>
+                    </div>
+                </div>
+                <div class="beauty-card">
+                    <div class="beauty-card-bg" style="background: linear-gradient(135deg, #4facfe, #00f2fe)"></div>
+                    <div class="beauty-card-content">
+                        <span class="beauty-label">🌿 NATURAL</span>
+                        <h3>Ayurvedic & Organic</h3>
+                        <p>Chemical Free</p>
+                        <span class="beauty-price">Combo Packs ₹499</span>
+                    </div>
+                </div>
+                <div class="beauty-card">
+                    <div class="beauty-card-bg" style="background: linear-gradient(135deg, #fa709a, #fee140)"></div>
+                    <div class="beauty-card-content">
+                        <span class="beauty-label">💅 NEW</span>
+                        <h3>Hair Care Range</h3>
+                        <p>Shampoo, Serum & Oil</p>
+                        <span class="beauty-price">Up to 40% Off</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fashion Section -->
+        <section class="fashion-section">
+            <div class="section-header">
+                <h2>👗 Fashion Picks</h2>
+                <button class="view-all-btn" id="view-fashion-btn">View All →</button>
+            </div>
+            <div class="fashion-grid" id="fashion-grid">
+                <div class="fashion-card fashion-large">
+                    <div class="fashion-overlay">
+                        <span class="fashion-tag">New Arrivals</span>
+                        <h3>Women's Western Wear</h3>
+                        <p>Starting ₹299</p>
+                        <button class="fashion-shop-btn">Shop Now</button>
+                    </div>
+                </div>
+                <div class="fashion-card">
+                    <div class="fashion-overlay">
+                        <span class="fashion-tag">Bestsellers</span>
+                        <h3>Men's Casuals</h3>
+                        <p>40-70% Off</p>
+                        <button class="fashion-shop-btn">Shop Now</button>
+                    </div>
+                </div>
+                <div class="fashion-card">
+                    <div class="fashion-overlay">
+                        <span class="fashion-tag">Trending</span>
+                        <h3>Kid's Fashion</h3>
+                        <p>Under ₹599</p>
+                        <button class="fashion-shop-btn">Shop Now</button>
+                    </div>
+                </div>
+                <div class="fashion-card">
+                    <div class="fashion-overlay">
+                        <span class="fashion-tag">Premium</span>
+                        <h3>Footwear</h3>
+                        <p>30-60% Off</p>
+                        <button class="fashion-shop-btn">Shop Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brands Marquee -->
+        <section class="brands-section">
+            <h2>Shop by Brands</h2>
+            <div class="brands-marquee">
+                <div class="brands-track" id="brands-track">
+                    <div class="brand-item">Apple</div>
+                    <div class="brand-item">Samsung</div>
+                    <div class="brand-item">Nike</div>
+                    <div class="brand-item">Adidas</div>
+                    <div class="brand-item">Sony</div>
+                    <div class="brand-item">Boat</div>
+                    <div class="brand-item">OnePlus</div>
+                    <div class="brand-item">Levi's</div>
+                    <div class="brand-item">HP</div>
+                    <div class="brand-item">Dell</div>
+                    <div class="brand-item">Puma</div>
+                    <div class="brand-item">LG</div>
+                    <div class="brand-item">Apple</div>
+                    <div class="brand-item">Samsung</div>
+                    <div class="brand-item">Nike</div>
+                    <div class="brand-item">Adidas</div>
+                    <div class="brand-item">Sony</div>
+                    <div class="brand-item">Boat</div>
+                    <div class="brand-item">OnePlus</div>
+                    <div class="brand-item">Levi's</div>
+                    <div class="brand-item">HP</div>
+                    <div class="brand-item">Dell</div>
+                    <div class="brand-item">Puma</div>
+                    <div class="brand-item">LG</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recently Viewed -->
+        <section class="recently-viewed-section" id="recently-viewed-section" style="display: none;">
+            <div class="section-header">
+                <h2>🕐 Recently Viewed</h2>
+                <button class="view-all-btn">View All →</button>
+            </div>
+            <div class="recently-viewed-grid" id="recently-viewed-grid"></div>
+        </section>
+
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal" id="login-modal-content">
+            <button class="modal-close" id="login-modal-close">✕</button>
+            <div class="modal-split">
+                <div class="modal-left">
+                    <h2>Login</h2>
+                    <p>Get access to your Orders, Wishlist and Recommendations</p>
+                </div>
+                <div class="modal-right">
+                    <form id="login-form">
+                        <div class="form-group">
+                            <input type="text" id="login-email" placeholder=" " required>
+                            <label for="login-email">Enter Email/Mobile number</label>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="login-password" placeholder=" " required>
+                            <label for="login-password">Enter Password</label>
+                        </div>
+                        <p class="form-terms">By continuing, you agree to Flipkart's <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.</p>
+                        <button type="submit" class="submit-btn" id="login-submit">Login</button>
+                        <div class="form-divider"><span>OR</span></div>
+                        <button type="button" class="otp-btn" id="otp-btn">Request OTP</button>
+                    </form>
+                    <p class="signup-link">New to Flipkart? <a href="#" id="signup-link">Create an account</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-sidebar" id="cart-sidebar">
+            <div class="cart-header">
+                <h2>🛒 My Cart</h2>
+                <button class="cart-close" id="cart-close">✕</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <div class="empty-cart" id="empty-cart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h3>Your cart is empty!</h3>
+                    <p>Add items to your cart to continue shopping</p>
+                    <button class="cta-primary" id="start-shopping-btn">Start Shopping</button>
+                </div>
+            </div>
+            <div class="cart-footer" id="cart-footer" style="display: none;">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span class="cart-total-price" id="cart-total-price">₹0</span>
+                </div>
+                <button class="checkout-btn" id="checkout-btn">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal-overlay" id="quickview-modal">
+        <div class="quickview-content" id="quickview-content">
+            <button class="modal-close" id="quickview-close">✕</button>
+            <div class="quickview-body" id="quickview-body">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="back-to-top" title="Back to top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>ABOUT</h4>
+                    <a href="#">Contact Us</a>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Flipkart Stories</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="footer-col">
+                    <h4>GROUP COMPANIES</h4>
+                    <a href="#">Myntra</a>
+                    <a href="#">Cleartrip</a>
+                    <a href="#">Shopsy</a>
+                </div>
+                <div class="footer-col">
+                    <h4>HELP</h4>
+                    <a href="#">Payments</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">Cancellation & Returns</a>
+                    <a href="#">FAQ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>CONSUMER POLICY</h4>
+                    <a href="#">Cancellation & Returns</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Security</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Sitemap</a>
+                </div>
+                <div class="footer-col">
+                    <h4>CONTACT</h4>
+                    <p class="footer-info">📧 help@flipkart.com</p>
+                    <p class="footer-info">📞 1800-208-9898</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Facebook">f</a>
+                        <a href="#" class="social-link" title="Twitter">𝕏</a>
+                        <a href="#" class="social-link" title="Instagram">📷</a>
+                        <a href="#" class="social-link" title="YouTube">▶</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <div class="footer-badges">
+                    <span class="footer-badge">🏪 Become a Seller</span>
+                    <span class="footer-badge">🎁 Gift Cards</span>
+                    <span class="footer-badge">❓ Help Center</span>
+                </div>
+                <p class="copyright">© 2026 Flipkart.com. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+        <button class="mob-nav-item active" data-page="home" id="mob-nav-home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Home</span>
+        </button>
+        <button class="mob-nav-item" data-page="categories" id="mob-nav-categories">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            <span>Categories</span>
+        </button>
+        <button class="mob-nav-item" data-page="notifications" id="mob-nav-notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <span>Notifications</span>
+        </button>
+        <button class="mob-nav-item" data-page="cart" id="mob-nav-cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+            <span>Cart</span>
+            <span class="mob-cart-badge" id="mob-cart-badge" style="display:none;">0</span>
+        </button>
+        <button class="mob-nav-item" data-page="account" id="mob-nav-account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Account</span>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
